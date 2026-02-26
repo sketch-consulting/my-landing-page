@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REFERRAL RECRUITING | 採用情報</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================================
+           【あたたかな雰囲気のカラー設定】
+        ============================================================ */
+        :root {
+            --m3-orange: #e67e22;      /* メイン：あたたかなオレンジ */
+            --warm-bg: #fdf8f0;        /* 全体背景：あたたかなアイボリー */
+            --card-beige: #fffcf7;     /* カード背景：ごく薄いベージュ */
+            --footer-gray: #4a453e;    /* フッター：暖色系のチャコールグレー */
+            --text-main: #3d3935;      /* 文字色：柔らかい墨色 */
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text-main);
+            background-color: var(--warm-bg); /* 全体を暖色系に */
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .text-warm { color: var(--m3-orange); }
+        .bg-warm { background-color: var(--m3-orange); }
+        .bg-card { background-color: var(--card-beige); }
+
+        section { scroll-margin-top: 80px; }
+
+        /* 見出しの装飾 */
+        .section-title {
+            position: relative;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            font-weight: 700;
+            font-size: 1.75rem;
+            text-align: center;
+        }
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 4px;
+            border-radius: 2px;
+            background-color: var(--m3-orange);
+        }
+
+        /* ヒーロータイトルの改行制御：不自然な分割を防ぐ */
+        .hero-text-wrap {
+            display: inline-block;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+        }
+
+        /* モバイルメニュー */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(100%);
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm h-16 md:h-20">
+        <div class="max-w-7xl mx-auto px-6 h-full flex justify-between items-center">
+            <div class="flex items-center">
+                <span class="font-bold tracking-tight text-base md:text-xl text-warm uppercase">株式会社スケッチ</span>
+            </div>
+            
+            <!-- デスクトップ用ナビ -->
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-bold">
+                <a href="#steps" class="hover:text-warm transition">選考ステップ</a>
+                <a href="#gallery" class="hover:text-warm transition">職場風景</a>
+                <a href="#stories" class="hover:text-warm transition">社員の声</a>
+                <a href="#jobs" class="hover:text-warm transition">募集職種</a>
+                <a href="#about" class="hover:text-warm transition">会社概要</a>
+                <a href="#form" class="bg-warm text-white px-6 py-2.5 hover:opacity-90 transition rounded-full shadow-md">面談フォーム</a>
+            </nav>
+
+            <!-- ハンバーガーボタン -->
+            <button id="menu-btn" class="md:hidden flex flex-col justify-center items-center w-10 h-10 space-y-1.5 z-[60]">
+                <span class="w-6 h-0.5 bg-warm transition-all"></span>
+                <span class="w-6 h-0.5 bg-warm transition-all"></span>
+                <span class="w-6 h-0.5 bg-warm transition-all"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- スマホ用メニュー -->
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[55] flex flex-col items-center justify-center space-y-8 md:hidden font-bold">
+        <a href="#steps" class="text-lg mobile-link">選考ステップ</a>
+        <a href="#gallery" class="text-lg mobile-link">職場風景</a>
+        <a href="#stories" class="text-lg mobile-link">社員の声</a>
+        <a href="#jobs" class="text-lg mobile-link">募集職種</a>
+        <a href="#about" class="text-lg mobile-link">会社概要</a>
+        <a href="#form" class="bg-warm text-white px-10 py-4 rounded-full mobile-link shadow-lg">面談フォームへ</a>
+    </div>
+
+    <!-- 1. Hero Section (縦並びレイアウト) -->
+    <section id="top" class="relative pt-32 pb-16 md:pt-48 md:pb-24 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- テキストエリア -->
+            <div class="mb-12">
+                <h1 class="text-3xl md:text-5xl font-bold leading-[1.4] mb-8 text-warm">
+                    <span class="hero-text-wrap">知人が繋いでくれた、</span><br class="md:hidden"><span class="hero-text-wrap">新しいキャリアの描きかた。</span>
+                </h1>
+                <p class="text-gray-600 mb-10 leading-loose text-sm md:text-lg">
+                    私たちの大切な仲間から、この場所を案内されたあなたへ。<br>
+                    通常の選考フローではお伝えしきれない、私たちの日常をここに集約しました。
+                </p>
+                <div class="flex justify-center">
+                    <a href="#form" class="inline-block bg-warm text-white px-10 py-4 rounded-full font-bold shadow-lg hover:shadow-none transition transform hover:translate-y-1">まずはカジュアルに話を聞く</a>
+                </div>
+            </div>
+            <!-- 画像エリア -->
+            <div class="max-w-5xl mx-auto">
+                <div class="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border-[6px] md:border-[12px] border-white">
+                    <!-- 【Googleドライブ画像】 -->
+                    <img src="main.JPG" class="w-full h-full object-cover" alt="Main Visual">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 選考ステップ -->
+    <section id="steps" class="py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="section-title">リファラル選考のステップ</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+                <div class="bg-card p-8 rounded-2xl shadow-sm border border-orange-50">
+                    <div class="w-12 h-12 bg-warm text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">1</div>
+                    <h3 class="font-bold mb-2">紹介フォーム入力</h3>
+                    <p class="text-xs text-gray-500">本ページ下部の専用フォームよりご連絡ください。</p>
+                </div>
+                <div class="bg-card p-8 rounded-2xl shadow-sm border border-orange-50">
+                    <div class="w-12 h-12 bg-warm text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">2</div>
+                    <h3 class="font-bold mb-2">当社よりご連絡</h3>
+                    <p class="text-xs text-gray-500">紹介者であるご友人を通じて、担当よりご連絡します。</p>
+                </div>
+                <div class="bg-card p-8 rounded-2xl shadow-sm border border-orange-50">
+                    <div class="w-12 h-12 bg-warm text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">3</div>
+                    <h3 class="font-bold mb-2">優先的に面接実施</h3>
+                    <p class="text-xs text-gray-500">特別なルートをご案内。まずは相互理解を深めましょう。</p>
+                </div>
+                <div class="bg-card p-8 rounded-2xl shadow-sm border border-orange-50">
+                    <div class="w-12 h-12 bg-warm text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">4</div>
+                    <h3 class="font-bold mb-2">内定・入社</h3>
+                    <p class="text-xs text-gray-500">入社日は現職の都合に合わせて柔軟に調整可能です。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 職場風景（均一4枚） -->
+    <section id="gallery" class="py-20 px-6 bg-white/30">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="section-title">職場風景</h2>
+            <div class="grid grid-cols-2 gap-4 md:gap-8 text-center">
+                <img src="s1.JPG" class="w-full h-full object-cover" alt="Main Visual">
+                <img src="s2.JPG" class="w-full h-full object-cover" alt="Main Visual">
+                <img src="f1.jpg" class="w-full h-full object-cover" alt="Main Visual">
+                <img src="f2.jpg" class="w-full h-full object-cover" alt="Main Visual">
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 社員の声 -->
+ <section id="stories" class="py-24 bg-[#f8f9fa]">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="serif text-3xl">社員の声</h2>
+                <p class="text-accent text-[10px] font-bold tracking-widest mt-2 uppercase italic">Voice</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-16 h-16 flex-shrink-0 rounded-full overflow-hidden border-2 border-accent/20">
+                            <img src="ono.jpg" class="w-full h-full object-cover object-top" alt="小野えり奈">
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">小野えり奈</p>
+                            <p class="text-[10px] text-accent font-bold tracking-widest uppercase">Consulting / 2021 Join</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed italic font-medium">
+                        「前職の先輩から誘われ入社。紹介だからこそ、実際の現場の苦労ややりがいを包み隠さず聞けたのが、一歩踏み出す安心感に繋がりました。」
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-16 h-16 flex-shrink-0 rounded-full overflow-hidden border-2 border-accent/20">
+                            <img src="ogawa.jpg" class="w-full h-full object-cover" alt="小川泰太">
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">小川泰太</p>
+                            <p class="text-[10px] text-accent font-bold tracking-widest uppercase">Development / 2022 Join</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed italic font-medium">
+                        「お互いの強みを理解した上で働けるのがリファラルの良さ。自信を持って友人を誘える、誠実な組織であることを誇りに思っています。」
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 募集職種 -->
+    <section id="jobs" class="py-20 px-6 bg-white/40">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-title">募集職種</h2>
+            <div class="space-y-6 text-left">
+                <!-- Job Card 1 -->
+                <div class="bg-card p-8 rounded-3xl border border-orange-50 shadow-sm hover:shadow-lg transition duration-300">
+                    <h3 class="text-xl font-bold mb-6 text-warm tracking-wider">コンサルタント</h3>
+                    <div class="grid md:grid-cols-2 gap-8 text-sm leading-relaxed">
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 mb-2 tracking-widest uppercase">仕事内容</p>
+                            <p class="text-gray-600">クライアントの経営課題をデジタル技術で解決する構想策定から実行までを担当します。</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 mb-2 tracking-widest uppercase">求める要件</p>
+                            <p class="text-gray-600">・コンサルティング実務経験<br>・自律的に課題を発見し行動できる方</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Job Card 2 -->
+                <div class="bg-card p-8 rounded-3xl border border-orange-50 shadow-sm hover:shadow-lg transition duration-300">
+                    <h3 class="text-xl font-bold mb-6 text-warm tracking-wider">プロジェクトマネージャー</h3>
+                    <div class="grid md:grid-cols-2 gap-8 text-sm leading-relaxed">
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 mb-2 tracking-widest uppercase">仕事内容</p>
+                            <p class="text-gray-600">開発プロジェクトのマネジメント、品質・コスト・納期の管理。複数チームの調整を担います。</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 mb-2 tracking-widest uppercase">求める要件</p>
+                            <p class="text-gray-600">・開発PMの実務経験<br>・エンジニアリングの基礎的な理解</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 会社概要 -->
+    <section id="about" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-title">会社概要</h2>
+            <div class="bg-card rounded-2xl overflow-hidden shadow-sm border border-orange-50">
+                <table class="w-full text-left text-sm">
+                    <tbody>
+                        <tr class="border-b border-orange-50">
+                            <th class="py-5 px-6 bg-orange-50/20 font-bold text-warm w-1/3 text-xs tracking-widest">会社名</th>
+                            <td class="py-5 px-6 font-bold">株式会社スケッチ</td>
+                        </tr>
+                        <tr class="border-b border-orange-50">
+                            <th class="py-5 px-6 bg-orange-50/20 font-bold text-warm text-xs tracking-widest">所在地</th>
+                            <td class="py-5 px-6 text-gray-600">東京都中央区日本橋富沢町10-13WORKEDITION NIHONBASHI 303</td>
+                        </tr>
+                        <tr class="border-b border-orange-50">
+                            <th class="py-5 px-6 bg-orange-50/20 font-bold text-warm text-xs tracking-widest">事業内容</th>
+                            <td class="py-5 px-6 text-gray-600 leading-relaxed">企業の成長支援コンサルティング、研修、メディア事業</td>
+                        </tr>
+                        <tr>
+                            <th class="py-5 px-6 bg-orange-50/20 font-bold text-warm text-xs tracking-widest">設立</th>
+                            <td class="py-5 px-6 text-gray-600 italic font-medium">2020.10.2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 面談フォーム -->
+    <section id="form" class="py-24 px-6 bg-white/20">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="section-title">面談フォーム</h2>
+            <div class="bg-white border-[6px] md:border-[10px] border-card rounded-[32px] md:rounded-[48px] overflow-hidden shadow-2xl">
+                <!-- Google Form -->
+                <iframe 
+                    src="https://docs.google.com/forms/d/e/1FAIpQLScWvT2A_yJXxgx79jY3_230hJDJvMfkmENz4wkNI2EfDaisBA/viewform?embedded=true" 
+                    width="100%" 
+                    height="1200" 
+                    frameborder="0" 
+                    marginheight="0" 
+                    marginwidth="0"
+                    style="display: block; width: 100%;">
+                    読み込んでいます…
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (スリム＆ウォーム) -->
+    <footer class="py-10 px-6 bg-[#524c44] text-white/90 text-center">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="font-bold tracking-widest text-sm uppercase italic">株式会社支援先名</p>
+            <p class="text-[10px] text-white/40 tracking-[0.3em] uppercase">© 支援先名 All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const spans = menuBtn.querySelectorAll('span');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            spans[0].classList.toggle('rotate-45');
+            spans[0].classList.toggle('translate-y-2');
+            spans[1].classList.toggle('opacity-0');
+            spans[2].classList.toggle('-rotate-45');
+            spans[2].classList.toggle('-translate-y-2');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                spans[0].classList.remove('rotate-45', 'translate-y-2');
+                spans[1].classList.remove('opacity-0');
+                spans[2].classList.remove('-rotate-45', '-translate-y-2');
+            });
+        });
+    </script>
+
+</body>
+</html>
